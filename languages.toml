@@ -1,0 +1,36 @@
+[[language]]
+name = "vyper"
+scope = "source.vyper"
+injection-regex = "vyper"
+file-types = ["vy"]
+roots = []
+comment-token = "#"
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["vyper-lsp"]
+
+[[grammar]]
+name = "vyper"
+source = { git = "https://github.com/madlabman/tree-sitter-vyper", rev = "master" }
+
+[language-server.vyper-lsp]
+command = "vyper-lsp"
+args = []
+
+[[language]]
+name = "solidity"
+scope = "source.solidity"
+injection-regex = "solidity"
+file-types = ["sol"]
+roots = ["foundry.toml", "hardhat.config.js", "hardhat.config.ts", "truffle-config.js"]
+comment-token = "//"
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["solidity-ls"]
+
+[[grammar]]
+name = "solidity"
+source = { git = "https://github.com/JoranHonig/tree-sitter-solidity", rev = "master" }
+
+[language-server.solidity-ls]
+command = "nomicfoundation-solidity-language-server"
+args = ["--stdio"]
