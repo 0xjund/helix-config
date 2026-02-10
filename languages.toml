@@ -34,3 +34,68 @@ source = { git = "https://github.com/JoranHonig/tree-sitter-solidity", rev = "ma
 [language-server.solidity-ls]
 command = "nomicfoundation-solidity-language-server"
 args = ["--stdio"]
+
+[[language]]
+name = "clojure"
+scope = "source.clojure"
+file-types = ["clj", "cljs", "cljc", "edn"]
+shebangs = []
+roots = ["project.clj", "build.boot", "deps.edn", ".git"]
+comment-token = ";"
+indent = { tab-width = 2, unit = "  " }
+injection-regex = "clojure"
+language-servers = [ "clojure-lsp" ]
+auto-format = true
+
+[language-server.clojure-lsp]
+command = "clojure-lsp"
+
+[[language]]
+name = "edn"
+scope = "source.edn"
+file-types = ["edn"]
+shebangs = []
+roots = []
+comment-token = ";"
+indent = { tab-width = 2, unit = "  " }
+
+[[language]]
+name = "clojuredsl"
+scope = "source.clojuredsl"
+injection-regex = "clojuredsl"
+file-types = []
+shebangs = []
+roots = []
+indent = { tab-width = 2, unit = "  " }
+
+[[language]]
+name = "python"
+language-servers = ["ty", "ruff"]
+formatter = { command = "ruff", args = ["format", "-"] }
+
+[language-server.ruff]
+command = "ruff"
+args = ["server"]
+
+[language-server.ruff.config]
+documentFormatting = true
+settings.run = "onSave"
+
+[language-server.codebook]
+command = "codebook-lsp"
+args = ["serve"]
+
+[[language]]
+name = "markdown"
+language-servers = ["harper-ls"]
+
+[[language]]
+name = "sql"
+formatter = { command = "sqlfluff", args = [
+  "format",
+  "--dialect",
+  "clickhouse",
+  '-e',
+  'CP02',
+  '-',
+] }
